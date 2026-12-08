@@ -1,7 +1,6 @@
-"name": "lammah",
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "lamma-family-quiz",
+  "name": "lammah",
   "main": "cloudflare/worker.js",
   "compatibility_date": "2026-12-08",
   "keep_vars": true,
