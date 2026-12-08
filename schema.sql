@@ -1,0 +1,29 @@
+CREATE TABLE IF NOT EXISTS app_state (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  family_json TEXT NOT NULL DEFAULT '[]',
+  question_json TEXT,
+  scores_json TEXT NOT NULL DEFAULT '{}',
+  published INTEGER NOT NULL DEFAULT 0,
+  winners_json TEXT NOT NULL DEFAULT '[]',
+  season INTEGER NOT NULL DEFAULT 1,
+  edit_limit INTEGER NOT NULL DEFAULT 1
+);
+INSERT OR IGNORE INTO app_state (id) VALUES (1);
+
+CREATE TABLE IF NOT EXISTS answers (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  normalized_name TEXT NOT NULL UNIQUE,
+  answer TEXT NOT NULL,
+  submitted_at TEXT NOT NULL,
+  edits INTEGER NOT NULL DEFAULT 0,
+  verdict INTEGER NOT NULL DEFAULT 0,
+  flag TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS suspicious (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL DEFAULT '',
+  attempted_at TEXT NOT NULL,
+  reason TEXT NOT NULL
+);

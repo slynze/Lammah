@@ -41,6 +41,18 @@ docker run -d --name lamma -p 3000:3000 \
 
 اربط نطاقاً بالخدمة وفعّل HTTPS من إعدادات مزود الاستضافة. يمكن للعائلة فتح الرابط نفسه من الهاتف أو الكمبيوتر؛ تحديثات اللوحة تصل عبر اتصال مباشر.
 
+## النشر مجاناً على Cloudflare
+
+تستخدم نسخة Cloudflare في `cloudflare/worker.js` قاعدة D1، وتُنشئ الجداول تلقائياً. ارفع مجلد `family-quiz` إلى GitHub، ثم:
+
+1. في Cloudflare افتح **Workers & Pages → Create application → Connect to Git**، واختر حساب GitHub ثم مستودع الموقع.
+2. في **Root directory** اكتب مسار المجلد الذي يحتوي `wrangler.jsonc`. إذا كان محتوى الموقع في جذر المستودع، اتركه فارغاً؛ وإذا كان داخل `family-quiz` فاكتب `family-quiz`.
+3. اترك أمر النشر الافتراضي `npx wrangler deploy`، ثم اختر **Save and Deploy**. ينشر هذا إعداد `wrangler.jsonc` واجهة الموقع ويجهز قاعدة D1.
+4. بعد اكتمال النشر، افتح الـ Worker في **Workers & Pages → lamma-family-quiz → Settings → Variables and Secrets**. أضف `ADMIN_PASSWORD` كـ **Secret** واكتب كلمة مرور المشرف.
+5. افتح رابط `workers.dev` الذي يظهر في صفحة الـ Worker.
+
+إعداد GitHub والنشر موضّح في [دليل Cloudflare Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/)، وإنشاء D1 وربطها في [دليل D1](https://developers.cloudflare.com/d1/get-started/). لا يلزم نسخ إعداد Render أو تشغيل أوامر في جهازك.
+
 ## ملاحظات
 
 - اللاعب يرى السؤال والتلميح بعد موعد البدء فقط، ولا ترسل الإجابات المقبولة أو إجابات العائلة إلى واجهة اللاعب.
