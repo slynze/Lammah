@@ -1,0 +1,9 @@
+.*
+Dockerfile
+README.md
+package.json
+render.yaml
+schema.sql
+server.js
+worker.js
+wrangler.jsonc
